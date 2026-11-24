@@ -747,6 +747,12 @@ table.cat td{padding:7px 6px;border-bottom:1px solid var(--dark-border);font-siz
           <label class="lbl">CEP <span class="lbl-hint">— preenchimento automático</span></label>
           <div class="field-row"><input id="cli-cep" placeholder="00000-000" oninput="maskCep(this)" maxlength="9" style="max-width:130px"><button type="button" class="btn btn-out btn-sm" onclick="buscaCep()">🔍 Buscar</button></div>
         </div>
+        <div class="g2 mt">
+          <div><label class="lbl" for="orc-origem">Como conheceu a ArznStoreSP?</label>
+            <select id="orc-origem"><option value="">Não informado</option><option>ChatGPT</option><option>Google</option><option>Instagram</option><option>Indicação</option><option>Marketplace</option><option>Outro</option></select>
+          </div>
+          <div><label class="lbl" for="orc-bairro">Bairro do pedido (opcional)</label><input id="orc-bairro" placeholder="Ex.: Freguesia do Ó"></div>
+        </div>
         <div class="mt"><label class="lbl">Endereço</label><input id="cli-end" data-permite-autofill="1" placeholder="Rua, número, bairro, cidade — UF"></div>
       </div>
 
@@ -4196,6 +4202,7 @@ function capturarEstado(){
     obs:val('obs'),termos:val('termos'),vendedor:val('orc-vendedor'),modoOpcoes:val('modo-opcoes'),
     op1:val('op1-label'),op2:val('op2-label'),op3:val('op3-label'),
     descGeral:val('inp-desc'),frete:val('inp-frete'),parcelas:parc,
+    origemPedido:val('orc-origem'),bairroPedido:val('orc-bairro'),
     totalCalc:t.total,custoCalc:t.custo,margemCalc:t.margem,
     cliente:{nome:val('cli-nome'),doc:val('cli-doc'),wpp:val('cli-wpp'),email:val('cli-email'),cep:val('cli-cep'),end:val('cli-end'),tipoPessoa:val('cli-tipo-pessoa')||'PF',ie:val('cli-ie'),exigeNF:ge('cli-exige-nf')&&ge('cli-exige-nf').checked},
     items:getItems(),savedAt:new Date().toLocaleString('pt-BR')};
@@ -4523,6 +4530,7 @@ function ofereceOS(id){if(confirm('Orçamento aprovado! Deseja gerar uma Ordem d
 function editarOrcamento(id){
   var h=getHist().find(function(x){return x.id===id;});if(!h)return;
   setVal('cli-nome',h.cliente.nome);setVal('cli-doc',h.cliente.doc);setVal('cli-wpp',h.cliente.wpp);
+  setVal('orc-origem',h.origemPedido||'');setVal('orc-bairro',h.bairroPedido||'');
   setVal('cli-email',h.cliente.email);setVal('cli-cep',h.cliente.cep||'');setVal('cli-end',h.cliente.end);
   if(ge('cli-tipo-pessoa')){ge('cli-tipo-pessoa').value=h.cliente.tipoPessoa||'PF';}
   setVal('cli-ie',h.cliente.ie||'');
@@ -8848,7 +8856,7 @@ function closeLinkModal(){ge('modal-link').className='modal-overlay';}
 // ═══════════════════════════════════════════════════
 function limparForm(){
   if(!confirm('Limpar o orçamento atual?'))return;
-  ['cli-nome','cli-doc','cli-wpp','cli-email','cli-cep','cli-end','orc-desc','prazo','obs','orc-vendedor'].forEach(function(id){setVal(id,'');});
+  ['cli-nome','cli-doc','cli-wpp','cli-email','cli-cep','cli-end','orc-origem','orc-bairro','orc-desc','prazo','obs','orc-vendedor'].forEach(function(id){setVal(id,'');});
   setVal('inp-desc','0');setVal('inp-frete','0');setVal('num-parcelas','');
   setVal('orc-status','Aguardando aprovação');setVal('pgto','À vista');setVal('entrega','A definir');
   setVal('tipo-preco','varejo');setVal('modo-opcoes','simples');
